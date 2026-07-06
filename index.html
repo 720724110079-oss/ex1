@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pravin Raja S - Portfolio</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Segoe UI', sans-serif; background: #0f0f1a; color: #e0e0f0; overflow-x: hidden; }
+
+  nav { position: fixed; top: 0; width: 100%; background: rgba(15,15,26,0.92); backdrop-filter: blur(8px); z-index: 100; padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #2a2a4a; }
+  .logo { font-size: 1.2rem; font-weight: 700; color: #7c6ff7; letter-spacing: 1px; }
+  .nav-links { display: flex; gap: 1.5rem; }
+  .nav-links a { color: #b0b0cc; text-decoration: none; font-size: 0.9rem; transition: color 0.2s; }
+  .nav-links a:hover { color: #7c6ff7; }
+
+  .hero { min-height: 100vh; display: flex; align-items: center; justify-content: center; text-align: center; padding: 6rem 2rem 4rem; background: radial-gradient(ellipse at 60% 30%, #1e1a4a 0%, #0f0f1a 65%); }
+  .avatar { width: 110px; height: 110px; border-radius: 50%; background: linear-gradient(135deg, #7c6ff7, #4fa3e0); display: flex; align-items: center; justify-content: center; font-size: 2.2rem; font-weight: 700; color: #fff; margin: 0 auto 1.5rem; border: 3px solid #2a2a5a; }
+  .hero h1 { font-size: 2.6rem; font-weight: 800; color: #f0eeff; letter-spacing: -0.5px; }
+  .hero .role { font-size: 1.1rem; color: #7c6ff7; margin: 0.5rem 0 1rem; font-weight: 500; }
+  .hero p { color: #8888aa; max-width: 480px; margin: 0 auto 2rem; line-height: 1.7; font-size: 0.97rem; }
+  .hero-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+  .btn-primary { background: #7c6ff7; color: #fff; border: none; padding: 0.7rem 1.6rem; border-radius: 8px; font-size: 0.9rem; cursor: pointer; font-weight: 600; transition: background 0.2s; }
+  .btn-primary:hover { background: #6355e0; }
+  .btn-secondary { background: transparent; color: #7c6ff7; border: 1.5px solid #7c6ff7; padding: 0.7rem 1.6rem; border-radius: 8px; font-size: 0.9rem; cursor: pointer; font-weight: 600; transition: all 0.2s; }
+  .btn-secondary:hover { background: #1a1a3a; }
+
+  section { padding: 5rem 2rem; max-width: 960px; margin: 0 auto; }
+  .section-title { font-size: 1.6rem; font-weight: 700; color: #f0eeff; margin-bottom: 0.4rem; }
+  .section-sub { color: #7c6ff7; font-size: 0.85rem; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 2.5rem; }
+  .divider { width: 48px; height: 3px; background: #7c6ff7; border-radius: 2px; margin: 0.6rem 0 2rem; }
+
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+  .about-text { color: #a0a0c0; line-height: 1.8; font-size: 0.97rem; }
+  .info-list { list-style: none; display: flex; flex-direction: column; gap: 0.8rem; }
+  .info-list li { display: flex; align-items: center; gap: 0.7rem; font-size: 0.9rem; color: #b0b0cc; }
+  .info-list li i { color: #7c6ff7; font-size: 1rem; }
+
+  .edu-timeline { position: relative; padding-left: 1.5rem; border-left: 2px solid #2a2a4a; display: flex; flex-direction: column; gap: 2rem; }
+  .edu-item { position: relative; }
+  .edu-dot { position: absolute; left: -1.65rem; top: 0.3rem; width: 12px; height: 12px; border-radius: 50%; background: #7c6ff7; border: 2px solid #0f0f1a; }
+  .edu-year { font-size: 0.78rem; color: #7c6ff7; font-weight: 600; letter-spacing: 1px; margin-bottom: 0.2rem; }
+  .edu-title { font-size: 1rem; font-weight: 700; color: #f0eeff; }
+  .edu-desc { font-size: 0.88rem; color: #8888aa; margin-top: 0.2rem; }
+
+  .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 1rem; }
+  .skill-card { background: #16162a; border: 1px solid #2a2a4a; border-radius: 10px; padding: 1.1rem 0.9rem; text-align: center; transition: border-color 0.2s, transform 0.2s; }
+  .skill-card:hover { border-color: #7c6ff7; transform: translateY(-3px); }
+  .skill-card i { font-size: 1.8rem; color: #7c6ff7; margin-bottom: 0.5rem; display: block; }
+  .skill-card span { font-size: 0.82rem; color: #b0b0cc; font-weight: 500; }
+
+  .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.3rem; }
+  .project-card { background: #16162a; border: 1px solid #2a2a4a; border-radius: 12px; padding: 1.4rem; transition: border-color 0.2s, transform 0.2s; }
+  .project-card:hover { border-color: #7c6ff7; transform: translateY(-3px); }
+  .project-tag { display: inline-block; background: #1e1a4a; color: #7c6ff7; font-size: 0.72rem; padding: 0.2rem 0.6rem; border-radius: 6px; font-weight: 600; margin-bottom: 0.7rem; }
+  .project-card h3 { font-size: 1rem; font-weight: 700; color: #f0eeff; margin-bottom: 0.5rem; }
+  .project-card p { font-size: 0.85rem; color: #8888aa; line-height: 1.6; }
+
+  .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; }
+  .contact-card { background: #16162a; border: 1px solid #2a2a4a; border-radius: 10px; padding: 1.2rem 1rem; display: flex; align-items: center; gap: 0.9rem; transition: border-color 0.2s; }
+  .contact-card:hover { border-color: #7c6ff7; }
+  .contact-card i { font-size: 1.4rem; color: #7c6ff7; }
+  .contact-card div span { display: block; font-size: 0.72rem; color: #6666aa; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; }
+  .contact-card div p { font-size: 0.88rem; color: #c0c0dd; margin-top: 0.1rem; }
+
+  footer { text-align: center; padding: 2rem; font-size: 0.82rem; color: #4444aa; border-top: 1px solid #1a1a3a; }
+
+  @media (max-width: 600px) {
+    .about-grid { grid-template-columns: 1fr; }
+    .hero h1 { font-size: 1.9rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">PR</div>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#education">Education</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<div class="hero">
+  <div>
+    <div class="avatar">PR</div>
+    <h1>Pravin Raja S</h1>
+    <div class="role">B.Tech IT Graduate &nbsp;|&nbsp; Erode, Tamil Nadu</div>
+    <p>Passionate Information Technology graduate with a strong foundation in programming, web development, and problem-solving. Ready to build innovative digital solutions.</p>
+    <div class="hero-btns">
+      <button class="btn-primary" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Get in Touch</button>
+      <button class="btn-secondary" onclick="document.getElementById('projects').scrollIntoView({behavior:'smooth'})">View Projects</button>
+    </div>
+  </div>
+</div>
+
+<section id="about">
+  <div class="section-sub">01 — About</div>
+  <div class="section-title">Who I Am</div>
+  <div class="divider"></div>
+  <div class="about-grid">
+    <div class="about-text">
+      <p>Hi! I'm Pravin Raja S, an Information Technology graduate from Erode District, Tamil Nadu. I have a deep interest in software development, building web applications, and exploring emerging technologies.</p>
+      <br>
+      <p>I'm driven by curiosity and a desire to solve real-world problems using technology. I aim to contribute to a forward-thinking team where I can grow professionally and make a meaningful impact.</p>
+    </div>
+    <ul class="info-list">
+      <li><i class="ti ti-user"></i> <span>Pravin Raja S</span></li>
+      <li><i class="ti ti-map-pin"></i> <span>Erode District, Tamil Nadu</span></li>
+      <li><i class="ti ti-school"></i> <span>B.Tech – Information Technology</span></li>
+      <li><i class="ti ti-device-laptop"></i> <span>Open to Opportunities</span></li>
+      <li><i class="ti ti-language"></i> <span>Tamil &amp; English</span></li>
+    </ul>
+  </div>
+</section>
+
+<section id="education">
+  <div class="section-sub">02 — Education</div>
+  <div class="section-title">Academic Journey</div>
+  <div class="divider"></div>
+  <div class="edu-timeline">
+    <div class="edu-item">
+      <div class="edu-dot"></div>
+      <div class="edu-year">2020 – 2024</div>
+      <div class="edu-title">B.Tech – Information Technology</div>
+      <div class="edu-desc">Bachelor of Technology in Information Technology. Core subjects: Data Structures, DBMS, Operating Systems, Web Technologies, Computer Networks.</div>
+    </div>
+    <div class="edu-item">
+      <div class="edu-dot"></div>
+      <div class="edu-year">12th Standard</div>
+      <div class="edu-title">Higher Secondary Education</div>
+      <div class="edu-desc">Completed 12th grade with focus on Science and Mathematics, building a strong analytical foundation.</div>
+    </div>
+    <div class="edu-item">
+      <div class="edu-dot"></div>
+      <div class="edu-year">11th Standard</div>
+      <div class="edu-title">Higher Secondary – First Year</div>
+      <div class="edu-desc">Studied core science subjects: Physics, Chemistry, Mathematics and Computer Science.</div>
+    </div>
+    <div class="edu-item">
+      <div class="edu-dot"></div>
+      <div class="edu-year">10th Standard</div>
+      <div class="edu-title">Secondary School Certificate</div>
+      <div class="edu-desc">Completed SSLC with strong academic performance from Erode District, Tamil Nadu.</div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="section-sub">03 — Skills</div>
+  <div class="section-title">Technical Skills</div>
+  <div class="divider"></div>
+  <div class="skills-grid">
+    <div class="skill-card"><i class="ti ti-brand-html5"></i><span>HTML5</span></div>
+    <div class="skill-card"><i class="ti ti-brand-css3"></i><span>CSS3</span></div>
+    <div class="skill-card"><i class="ti ti-brand-javascript"></i><span>JavaScript</span></div>
+    <div class="skill-card"><i class="ti ti-brand-python"></i><span>Python</span></div>
+    <div class="skill-card"><i class="ti ti-database"></i><span>SQL / MySQL</span></div>
+    <div class="skill-card"><i class="ti ti-brand-git"></i><span>Git & GitHub</span></div>
+    <div class="skill-card"><i class="ti ti-code"></i><span>Java</span></div>
+    <div class="skill-card"><i class="ti ti-server"></i><span>Networking</span></div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="section-sub">04 — Projects</div>
+  <div class="section-title">My Work</div>
+  <div class="divider"></div>
+  <div class="projects-grid">
+    <div class="project-card">
+      <span class="project-tag">Web Development</span>
+      <h3>Personal Portfolio Website</h3>
+      <p>A responsive portfolio website to showcase my academic background, technical skills, and projects using HTML, CSS, and JavaScript.</p>
+    </div>
+    <div class="project-card">
+      <span class="project-tag">Database</span>
+      <h3>Student Management System</h3>
+      <p>A desktop application built to manage student records, attendance, and performance reports using Java and MySQL.</p>
+    </div>
+    <div class="project-card">
+      <span class="project-tag">Python</span>
+      <h3>Data Analysis Mini Project</h3>
+      <p>Performed data analysis and visualization on a dataset using Python libraries like Pandas and Matplotlib as part of B.Tech coursework.</p>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="section-sub">05 — Contact</div>
+  <div class="section-title">Get in Touch</div>
+  <div class="divider"></div>
+  <div class="contact-grid">
+    <div class="contact-card">
+      <i class="ti ti-map-pin"></i>
+      <div><span>Location</span><p>Erode District, Tamil Nadu</p></div>
+    </div>
+    <div class="contact-card">
+      <i class="ti ti-mail"></i>
+      <div><span>Email</span><p>pravinraja@email.com</p></div>
+    </div>
+    <div class="contact-card">
+      <i class="ti ti-brand-linkedin"></i>
+      <div><span>LinkedIn</span><p>linkedin.com/in/pravinraja</p></div>
+    </div>
+    <div class="contact-card">
+      <i class="ti ti-brand-github"></i>
+      <div><span>GitHub</span><p>github.com/pravinraja</p></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2024 Pravin Raja S &nbsp;·&nbsp; Designed with ❤ from Erode, Tamil Nadu</p>
+</footer>
+
+</body>
+</html>
